@@ -9,3 +9,6 @@ __pycache__/
 # Saved models
 *.joblib
 *.pkl
+
+# Rebuilt from the locally stored Inside Airbnb snapshot
+data/processed/
