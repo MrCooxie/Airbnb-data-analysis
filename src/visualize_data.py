@@ -42,7 +42,13 @@ def make_overview(model: pd.DataFrame, split: pd.DataFrame, output_path: Path = 
     )
     split_order = [x for x in ("train", "test") if x in set(joined["split"])]
 
-    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    fig = plt.figure(figsize=(14, 13))
+    grid = fig.add_gridspec(3, 2, height_ratios=[1, 1, 0.7])
+    axes = np.array([
+        [fig.add_subplot(grid[0, 0]), fig.add_subplot(grid[0, 1])],
+        [fig.add_subplot(grid[1, 0]), fig.add_subplot(grid[1, 1])],
+    ])
+    table_ax = fig.add_subplot(grid[2, :])
     fig.suptitle(
         f"Riga Airbnb advertised nightly prices — {len(joined):,} listings",
         fontsize=16,
@@ -96,15 +102,63 @@ def make_overview(model: pd.DataFrame, split: pd.DataFrame, output_path: Path = 
     ax.set_ylabel("Advertised nightly price (dataset units; log scale)")
     ax.grid(axis="y", alpha=0.25)
 
+    table_ax.set_axis_off()
+    table_columns = [
+        "id", "neighbourhood_fixed", TARGET_COLUMN, "room_type", "accommodates",
+        "bedrooms", "review_scores_rating", "is_superhost",
+    ]
+    preview = joined[table_columns].head(5).copy()
+    table_rows = []
+    for row in preview.itertuples(index=False, name=None):
+        values = []
+        for column, value in zip(table_columns, row):
+            if pd.isna(value):
+                values.append("—")
+            elif column == TARGET_COLUMN:
+                values.append(f"{float(value):,.2f}")
+            elif column == "review_scores_rating":
+                values.append(f"{float(value):.2f}")
+            elif column in {"accommodates", "bedrooms", "is_superhost"}:
+                values.append(str(int(value)))
+            else:
+                values.append(str(value))
+        table_rows.append(values)
+    column_labels = [
+        "Listing ID", "Neighborhood", "Price", "Room type", "Guests",
+        "Bedrooms", "Rating", "Superhost",
+    ]
+    table_ax.set_title(
+        "Modeling table preview — first 5 source-order rows, 8 of 21 columns",
+        loc="left",
+        fontsize=11,
+        pad=8,
+    )
+    table = table_ax.table(
+        cellText=table_rows,
+        colLabels=column_labels,
+        cellLoc="center",
+        colLoc="center",
+        loc="center",
+    )
+    table.auto_set_font_size(False)
+    table.set_fontsize(8)
+    table.scale(1, 1.35)
+    for (row_index, _), cell in table.get_celld().items():
+        if row_index == 0:
+            cell.set_facecolor("#DCEAF7")
+            cell.set_text_props(weight="bold")
+        elif row_index % 2 == 0:
+            cell.set_facecolor("#F4F7FA")
+
     fig.text(
         0.5,
-        0.015,
+        0.008,
         "Inside Airbnb Riga snapshot labeled 2026-09-25. Prices are dataset units, not currency-verified. "
-        "Log axes show the full positive-price range; n ≥ 20 neighborhood filter shown.",
+        "Log axes show the full positive-price range; neighborhood chart uses n ≥ 20.",
         ha="center",
         fontsize=9,
     )
-    fig.tight_layout(rect=(0, 0.045, 1, 0.95))
+    fig.tight_layout(rect=(0, 0.025, 1, 0.95))
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=180, bbox_inches="tight")
     plt.close(fig)
