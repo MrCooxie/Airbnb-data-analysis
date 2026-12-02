@@ -1,0 +1,37 @@
+{
+  "model_key": "regularized",
+  "dataset_snapshot": "2026-09-25",
+  "split_file": "results/splits.csv",
+  "n_train": 2308,
+  "n_test": 577,
+  "cv_mae_mean": 57.080284360149605,
+  "cv_mae_std": 49.80465526223128,
+  "test_mae": 26.861048149567488,
+  "test_rmse": 59.12159049030131,
+  "test_r2": 0.2842385570307311,
+  "params": {
+    "estimator": "Ridge",
+    "alpha": 1.0,
+    "target_transform": "log1p; inverse expm1 clipped at zero",
+    "features": [
+      "latitude",
+      "longitude",
+      "room_type",
+      "accommodates",
+      "bedrooms",
+      "review_scores_rating",
+      "is_superhost",
+      "has_kitchen",
+      "has_washer",
+      "has_dishwasher",
+      "has_air_conditioning",
+      "has_free_parking",
+      "has_balcony_or_patio",
+      "has_elevator",
+      "has_workspace",
+      "has_sauna",
+      "has_hot_tub"
+    ]
+  },
+  "notes": "Alpha selected by training-only 5-fold CV MAE on inverse-transformed original price scale. Continuous features are median-imputed and standardized; room_type is imputed and one-hot encoded; binary flags use most-frequent imputation without scaling. Test scores are final holdout results."
+}
