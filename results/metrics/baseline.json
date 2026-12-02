@@ -1,0 +1,16 @@
+{
+  "model_key": "baseline",
+  "dataset_snapshot": "2026-09-25",
+  "split_file": "results/splits.csv",
+  "n_train": 2308,
+  "n_test": 577,
+  "cv_mae_mean": 61.35871753481514,
+  "cv_mae_std": 50.815846165391825,
+  "test_mae": 36.04887348353552,
+  "test_rmse": 72.39325127254169,
+  "test_r2": -0.0731791970713509,
+  "params": {
+    "strategy": "median"
+  },
+  "notes": "Median baseline; CV is training-only with 5 shuffled folds (seed 42). Test scores are final holdout results."
+}

@@ -1,0 +1,6 @@
+model_key,fold,mae,cv_mae_mean,cv_mae_std,params
+baseline,1,37.9455844156,61.3587175348,50.8158461654,"{""strategy"":""median""}"
+baseline,2,33.3329220779,61.3587175348,50.8158461654,"{""strategy"":""median""}"
+baseline,3,38.1475757576,61.3587175348,50.8158461654,"{""strategy"":""median""}"
+baseline,4,162.919869848,61.3587175348,50.8158461654,"{""strategy"":""median""}"
+baseline,5,34.4476355748,61.3587175348,50.8158461654,"{""strategy"":""median""}"
