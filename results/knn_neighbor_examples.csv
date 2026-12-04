@@ -1,0 +1,16 @@
+query_id,query_actual_price,query_predicted_price,neighbor_rank,neighbor_id,neighbor_listed_price,feature_space_distance,distance_unit,feature_set,n_neighbors,weights
+10045161,71,36.2,1,732486177557092057,30,0,scaled feature-space distance (not km),A,5,uniform
+10045161,71,36.2,2,25050761,40,0,scaled feature-space distance (not km),A,5,uniform
+10045161,71,36.2,3,26088190,41,0,scaled feature-space distance (not km),A,5,uniform
+10045161,71,36.2,4,12353618,35,0,scaled feature-space distance (not km),A,5,uniform
+10045161,71,36.2,5,142644,35,0,scaled feature-space distance (not km),A,5,uniform
+1005835449809401885,67.38,79.83,1,3868816,54.4,0,scaled feature-space distance (not km),A,5,uniform
+1005835449809401885,67.38,79.83,2,3791827,98.75,0,scaled feature-space distance (not km),A,5,uniform
+1005835449809401885,67.38,79.83,3,1426834,63,0,scaled feature-space distance (not km),A,5,uniform
+1005835449809401885,67.38,79.83,4,680697,131,0,scaled feature-space distance (not km),A,5,uniform
+1005835449809401885,67.38,79.83,5,1485759,52,0,scaled feature-space distance (not km),A,5,uniform
+1009357056631407667,76,58,1,45168829,35,0,scaled feature-space distance (not km),A,5,uniform
+1009357056631407667,76,58,2,23250141,75,0,scaled feature-space distance (not km),A,5,uniform
+1009357056631407667,76,58,3,45195431,35,0,scaled feature-space distance (not km),A,5,uniform
+1009357056631407667,76,58,4,556897681334200256,75,0,scaled feature-space distance (not km),A,5,uniform
+1009357056631407667,76,58,5,36556980,70,0,scaled feature-space distance (not km),A,5,uniform

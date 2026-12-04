@@ -1,0 +1,27 @@
+{
+  "model_key": "knn",
+  "dataset_snapshot": "2026-09-25",
+  "split_file": "results/splits.csv",
+  "n_train": 2308,
+  "n_test": 577,
+  "cv_mae_mean": 63.36628019644853,
+  "cv_mae_std": 49.771527626919266,
+  "test_mae": 39.33385441941075,
+  "test_rmse": 62.5427215552894,
+  "test_r2": 0.19900531673891475,
+  "params": {
+    "estimator": "KNeighborsRegressor",
+    "feature_set": "A",
+    "feature_set_label": "Property only",
+    "features": [
+      "accommodates",
+      "bedrooms",
+      "room_type"
+    ],
+    "n_neighbors": 5,
+    "weights": "uniform",
+    "p": 2,
+    "distance": "Euclidean in transformed feature space; not kilometers"
+  },
+  "notes": "Configuration selected by mean training-only 5-fold CV MAE; full pipeline refit on all training rows. All reported scores use original dataset price units. Test data was used only for final evaluation and neighbor examples."
+}

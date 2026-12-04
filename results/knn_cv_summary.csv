@@ -1,0 +1,25 @@
+model_key,feature_set,feature_set_label,n_neighbors,weights,cv_mae_mean,cv_mae_std,rank
+knn,A,Property only,5,uniform,63.3662801964,49.7715276269,1
+knn,A,Property only,5,distance,63.8210353439,49.6256912115,2
+knn,A,Property only,20,uniform,64.731511015,52.0286813457,3
+knn,A,Property only,20,distance,64.7588155178,51.7804468505,4
+knn,C,Property + location + 3 amenities,3,distance,65.7136854432,50.4563191532,5
+knn,C,Property + location + 3 amenities,3,uniform,65.9275532831,50.4904071427,6
+knn,A,Property only,10,uniform,66.787493545,47.9979530626,7
+knn,A,Property only,10,distance,67.0310267888,47.7422965704,8
+knn,C,Property + location + 3 amenities,5,distance,67.2586472295,47.4033084523,9
+knn,A,Property only,3,uniform,69.4578786564,49.1405600718,10
+knn,A,Property only,3,distance,69.7226748239,49.0568474064,11
+knn,C,Property + location + 3 amenities,20,distance,70.079295881,44.6117600297,12
+knn,B,Property + location,20,uniform,72.107481713,43.0876112877,13
+knn,B,Property + location,10,uniform,72.1141834662,44.505372642,14
+knn,C,Property + location + 3 amenities,10,distance,73.9332677956,44.9811773403,15
+knn,B,Property + location,20,distance,75.2813017864,42.8860837027,16
+knn,C,Property + location + 3 amenities,5,uniform,76.9250651773,49.513535871,17
+knn,C,Property + location + 3 amenities,20,uniform,77.2004302575,42.5367360596,18
+knn,B,Property + location,10,distance,79.3987540785,43.3576870696,19
+knn,B,Property + location,5,uniform,87.3191174127,42.9730916611,20
+knn,B,Property + location,5,distance,89.4800537421,44.3938055598,21
+knn,C,Property + location + 3 amenities,10,uniform,91.0899261562,44.1321426227,22
+knn,B,Property + location,3,distance,97.6002405206,47.5156114056,23
+knn,B,Property + location,3,uniform,99.0507152279,50.7833416809,24
