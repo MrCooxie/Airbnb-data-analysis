@@ -1,0 +1,18 @@
+feature,importance_mean,importance_std,n_folds,n_repeats,n_measurements,units,aggregation,scoring,permutation_seed
+bedrooms,6.919936453855119,0.8908672728152033,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+accommodates,4.006026571359118,1.0595219057020482,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+longitude,2.4591469734228215,0.6098185938326761,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+latitude,1.6498607839876251,0.41905129861764345,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+review_scores_rating,1.4053174369899273,0.47432022875024193,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+is_superhost,0.9732479646965815,0.3988902594769465,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_dishwasher,0.9087025351077321,0.40216022854723393,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+room_type,0.7237484014163741,0.3738147345938287,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_elevator,0.3739839402976062,0.21722160483586,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_air_conditioning,0.3649091892780507,0.21538135021884394,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_workspace,0.25502895591566543,0.21225950429238166,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_balcony_or_patio,0.15127008803636804,0.1330406720756329,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_free_parking,0.14007982827546833,0.17772145279577434,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_kitchen,0.13443425636481351,0.07162193949466743,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_washer,0.12398167070470571,0.06051200618609385,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_sauna,0.04853830414910881,0.06288046299206648,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
+has_hot_tub,0.04675855111656339,0.12260932449158349,5,10,50,dataset price units,equal weight all fold-repeat increases; population SD ddof=0,neg_mean_absolute_error,42
