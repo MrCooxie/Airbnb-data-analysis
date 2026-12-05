@@ -1,0 +1,2 @@
+model_key,radius_km,min_neighbors,comparability,n_test,n_covered,n_uncovered,coverage,covered_test_mae,covered_test_rmse,covered_test_r2,score_scope
+radius_covered_only,0.5,5,room_type_size,577,495,82,0.857885615251,40.2013468314,87.1722489357,-1.01561793824,covered test listings only; not whole-test comparable

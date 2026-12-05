@@ -1,0 +1,30 @@
+{
+  "model_key": "hybrid",
+  "dataset_snapshot": "2026-09-25",
+  "split_file": "results/splits.csv",
+  "n_train": 2308,
+  "n_test": 577,
+  "cv_mae_mean": 69.22524346282346,
+  "cv_mae_std": 44.57568027302694,
+  "test_mae": 40.70596251782492,
+  "test_rmse": 85.60668469001872,
+  "test_r2": -0.5006915553269793,
+  "params": {
+    "estimator": "geographic radius mean with original Random Forest fallback",
+    "radius_km": 0.5,
+    "min_neighbors": 5,
+    "comparability": "room_type_size",
+    "fallback_model": "rf_original",
+    "fallback_params": {
+      "regressor__forest__n_estimators": 200,
+      "regressor__forest__max_depth": null,
+      "regressor__forest__min_samples_leaf": 1,
+      "regressor__forest__max_features": 1.0,
+      "regressor__forest__random_state": 42,
+      "regressor__forest__n_jobs": 1
+    },
+    "distance": "haversine great-circle kilometers",
+    "neighbor_aggregation": "unweighted mean of qualifying training prices"
+  },
+  "notes": "Radius/comparability settings selected using training-only 5-fold complete-hybrid CV MAE. Uncovered rows use the fixed Task 04 original-RF configuration, refit on the permitted training data. All metrics are on original dataset price units; the test set was used only for final evaluation and examples."
+}
