@@ -242,17 +242,48 @@ def _caption(n):
             'Median numeric imputation + room-type OHE; log1p/expm1 target · dataset price units (currency unverified)')
 
 
-def plot_importance(importance, path, n):
+def plot_importance(importance, path):
     data = importance.sort_values('importance_mean')
-    fig, ax = plt.subplots(figsize=(11, 9.5))
-    ax.barh([LABELS[f] for f in data.feature], data.importance_mean,
-            xerr=data.importance_std, capsize=3, color='steelblue')
-    ax.axvline(0, color='black', linewidth=0.8)
-    ax.set(xlabel='Increase in validation MAE after permutation (dataset price units)',
-           title='Training-held-out permutation importance — selected Random Forest\nMean ± population SD across 5 folds × 10 repeats (seed 42 each fold)')
+    positions = np.arange(len(data))
+    means = data.importance_mean.to_numpy(dtype=float)
+    deviations = data.importance_std.to_numpy(dtype=float)
+    fig, ax = plt.subplots(figsize=(12, 9.5))
+    ax.set_axisbelow(True)
+    ax.barh(
+        positions,
+        means,
+        xerr=deviations,
+        capsize=2,
+        color='#2f8f8a',
+        error_kw={'elinewidth': 1.1, 'capthick': 1.1, 'ecolor': '#344054'},
+    )
+    ax.set_yticks(positions, [LABELS[feature] for feature in data.feature])
+    ax.tick_params(axis='y', labelsize=10.5)
+    ax.tick_params(axis='x', labelsize=9.5)
+    ax.axvline(0, color='#222222', linewidth=1.1)
+    ax.set_xlabel('Mean increase in validation MAE after permutation (original dataset price units)', fontsize=11)
     ax.grid(axis='x', alpha=0.2)
-    fig.subplots_adjust(left=0.25, right=0.97, top=0.9, bottom=0.19)
-    fig.text(0.02, 0.02, _caption(n) + '\nEqual-weight 50 increases/feature; SD is not a CI. Predictive dependence, not causation.', fontsize=9)
+    ax.set_xlim(
+        min(-0.15, float((data.importance_mean - data.importance_std).min()) - 0.1),
+        float((data.importance_mean + data.importance_std).max()) + 1.0,
+    )
+    ax.set_ylim(-0.5, len(data) - 0.25)
+    top_features = set(importance.nlargest(5, 'importance_mean').feature)
+    for position, row in enumerate(data.itertuples(index=False)):
+        if row.feature in top_features:
+            ax.annotate(
+                f'+{row.importance_mean:.2f}',
+                xy=(row.importance_mean, position),
+                xytext=(4, 6),
+                textcoords='offset points',
+                ha='left',
+                va='bottom',
+                fontsize=9,
+                color='#344054',
+            )
+    fig.suptitle('Random Forest permutation importance', fontsize=17, y=0.98)
+    ax.set_title('Mean increase in 5-fold validation MAE after shuffling each feature', fontsize=12, pad=12)
+    fig.subplots_adjust(left=0.27, right=0.96, top=0.87, bottom=0.12)
     fig.savefig(path, dpi=160)
     plt.close(fig)
 
@@ -356,7 +387,7 @@ All selected RF hyperparameters are fixed, including max_features=0.7. Because t
 The validation fold containing the {y.max():g}-unit training extreme has a large original-scale MAE; see per-fold maxima, counts above 500 and matched MAEs in `feature_ablation_folds.csv`. Log-target fitting reduces training-tail influence but original-unit scoring retains large validation errors. The extreme is not removed. Fold SD is variability, not uncertainty of a future price or a CI; no formal significance claim is made. These training validation folds were previously used for Task 04 hyperparameter selection, so this is not nested CV and not an unbiased independent evaluation of a newly selected model. No deployed model or feature set is selected, and existing RF metrics, predictions, binaries, split and processed data remain unchanged. Listing-level random splits may share hosts; these are neither geographic nor host-grouped generalization tests. Prices are advertised nightly listing prices, not transactions, realized revenue, demand or optimal rates; dataset price units do not establish currency.
 
 ## Figure captions and handoff for comparison / poster
-- `results/figures/feature_importance.png`: frozen selected rf_tuned, train n={len(y)}, snapshot {DATASET_SNAPSHOT}; mean original-unit validation MAE increase ± population SD over 5 training-held-out folds × 10 permutations (seed 42 per fold), not CI or causal contribution. Negative values retained.
+- `results/figures/feature_importance.png`: frozen selected rf_tuned, train n={len(y)}, snapshot {DATASET_SNAPSHOT}; bar lengths and top-five labels show mean original-price-scale validation MAE increase after permutation. Whiskers show pooled population SD over 50 fold/repeat estimates (not a CI); negative values are retained. This is predictive dependence, not causal contribution. The figure is rendered from `feature_importance.csv`; annotations do not alter estimates.
 - `results/figures/location_impact.png`: full 17 vs without coordinates 15, fixed parameters and paired training folds; CV MAE mean/population SD and all per-fold pairs. The signed quantified location insight is in the ablation table above; positive removal-minus-full favors retaining location.
 - `results/figures/amenity_impact.png`: full 17 vs without ten amenity flags 7, identical protocol. Original-unit MAE with all extremes retained.
 - `results/feature_importance.csv`: 17 summary rows. `results/feature_permutation_folds.csv`: all 850 fold/repeat records with baseline, permuted MAE and signed increase.
@@ -384,7 +415,7 @@ def run_pipeline(results_dir=RESULTS_DIR):
     for frame, filename in [(importance, 'feature_importance.csv'), (ablation, 'feature_ablation.csv'),
                             (evidence, 'feature_permutation_folds.csv'), (folds, 'feature_ablation_folds.csv')]:
         frame.to_csv(output / filename, index=False)
-    plot_importance(importance, figures / 'feature_importance.png', len(y))
+    plot_importance(importance, figures / 'feature_importance.png')
     plot_ablation(ablation, folds, 'without_coordinates', figures / 'location_impact.png', len(y))
     plot_ablation(ablation, folds, 'without_amenities', figures / 'amenity_impact.png', len(y))
     write_findings(output, importance, ablation, folds, selected, y, eda, errors)

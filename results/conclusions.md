@@ -2,7 +2,7 @@
 
 ## Evaluation scope
 
-All listed model rows use the same saved 577-listing holdout from the 2026-09-25 Riga snapshot. MAE/RMSE/R² were independently recalculated from saved predictions and reconciled to their metrics JSON (`results/model_comparison.csv`). CV scores are the five training-fold MAEs; the table's display order is sorted by holdout MAE only and is not a tuning/selection rule. Price values are in dataset units, not a verified currency.
+All listed model rows use the same saved 577-listing holdout from the 2026-09-25 Riga snapshot. MAE/RMSE/R² were independently recalculated from saved predictions and reconciled to their metrics JSON (`results/model_comparison.csv`). CV scores are the five training-fold MAEs; the table and audit retain fold SD. The comparison figure shows CV means without SD bars for readability; panels use independent x-scales. Model order is sorted by holdout MAE for display only, not as a tuning/selection rule. Price values are in dataset units, not a verified currency.
 
 | Model | CV MAE mean ± SD | Test MAE | Test RMSE | Test R² |
 |---|---:|---:|---:|---:|

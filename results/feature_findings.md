@@ -39,7 +39,7 @@ All selected RF hyperparameters are fixed, including max_features=0.7. Because t
 The validation fold containing the 58412-unit training extreme has a large original-scale MAE; see per-fold maxima, counts above 500 and matched MAEs in `feature_ablation_folds.csv`. Log-target fitting reduces training-tail influence but original-unit scoring retains large validation errors. The extreme is not removed. Fold SD is variability, not uncertainty of a future price or a CI; no formal significance claim is made. These training validation folds were previously used for Task 04 hyperparameter selection, so this is not nested CV and not an unbiased independent evaluation of a newly selected model. No deployed model or feature set is selected, and existing RF metrics, predictions, binaries, split and processed data remain unchanged. Listing-level random splits may share hosts; these are neither geographic nor host-grouped generalization tests. Prices are advertised nightly listing prices, not transactions, realized revenue, demand or optimal rates; dataset price units do not establish currency.
 
 ## Figure captions and handoff for comparison / poster
-- `results/figures/feature_importance.png`: frozen selected rf_tuned, train n=2308, snapshot 2026-09-25; mean original-unit validation MAE increase ± population SD over 5 training-held-out folds × 10 permutations (seed 42 per fold), not CI or causal contribution. Negative values retained.
+- `results/figures/feature_importance.png`: frozen selected rf_tuned, train n=2308, snapshot 2026-09-25; bar lengths and top-five labels show mean original-price-scale validation MAE increase after permutation. Whiskers show pooled population SD over 50 fold/repeat estimates (not a CI); negative values are retained. This is predictive dependence, not causal contribution. The figure is rendered from `feature_importance.csv`; annotations do not alter estimates.
 - `results/figures/location_impact.png`: full 17 vs without coordinates 15, fixed parameters and paired training folds; CV MAE mean/population SD and all per-fold pairs. The signed quantified location insight is in the ablation table above; positive removal-minus-full favors retaining location.
 - `results/figures/amenity_impact.png`: full 17 vs without ten amenity flags 7, identical protocol. Original-unit MAE with all extremes retained.
 - `results/feature_importance.csv`: 17 summary rows. `results/feature_permutation_folds.csv`: all 850 fold/repeat records with baseline, permuted MAE and signed increase.
@@ -58,7 +58,7 @@ Versions: `{"joblib": "1.6.0", "matplotlib": "3.11.2", "numpy": "2.4.6", "pandas
 | `results/eda_findings.md` | `5e5d3fefc735b5495d21de1b730e58a7bfb425ccd96135b7ea1f3df6f55bb5f1` |
 | `results/error_analysis.csv` | `5cb7668cc569b075a8002a21e2b3c20b6cbe2478d198b53fcfbc1f949ab91104` |
 | `results/error_analysis.md` | `4d54bd1426283f3ed31f7f557a61cf6016c7d0ce4872362183f4e3eda6fc0db7` |
-| `src/feature_analysis.py` | `fc929470a1b049d8e3cf1c72824441a052b57a487540f891fc52d84e801d62e7` |
+| `src/feature_analysis.py` | `5a47d20fdb79ec36c80a959ee59976949a59b2e7c475360d673efb34514e64f6` |
 | `src/data_utils.py` | `abfd56ef79be136645b048392e31bdaed142a317c110126c89ff5d9c86583eed` |
 | `src/project_config.py` | `1da5f19dd35315e980e5a9cd8b310c0e2d897953fb15ba0928452edb4dc3cadc` |
 | `src/tune_random_forest.py` | `26c19f4a79478f6f1f61c206a6c6161d3fbc85ecf02a5a4f801d85b64cde28f9` |
