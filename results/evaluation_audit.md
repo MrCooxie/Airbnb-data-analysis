@@ -4,9 +4,10 @@
 
 - Run from repository root: `python -m src.evaluate_models`.
 - Snapshot: 2026-09-25; saved split: `results/splits.csv`; train n=2308, test n=577.
-- Baseline Git HEAD at audit run: `fa500fb12d40191463658bd84a2f74b1012322eb`. No model was fitted or tuned by this audit.
+- Baseline Git HEAD at audit run: `8991793ce101c4703fc54f8bbecc9ea235972f75`. No model was fitted or tuned by this audit.
 - Full-test models included: `rf_tuned`, `rf_original`, `regularized`, `baseline`, `knn`, `hybrid`.
 - Main table order is sorted by independently recalculated test MAE for display only; test MAE was not used to select or refit models.
+- The comparison figure displays CV fold means without SD bars for readability; fold SD remains in the table/audit. Both panels use independent x-scales.
 
 ## Integrity checks
 
@@ -65,4 +66,4 @@
   - `results/predictions/knn.csv`: `397725235b5bfd4230379cbffe8e9050ef1501d0e3d865509a5f3a8730c6ac56`
   - `results/metrics/hybrid.json`: `a7cca93f2bdc786446f9f47f3029be5b41bf6a86d4227a9e8887abde44450feb`
   - `results/predictions/hybrid.csv`: `8a663b5d2210a36e97ac43b2a3ed6c794f1e2a4620752af3c5fe0c4c2790cb30`
-  - `src/evaluate_models.py`: `bfe4f1f779641feaafb153763c549c900cd6b748ee14a62a1ea9e35f422341a4`
+  - `src/evaluate_models.py`: `a23330b1cc45760c4409ef0f91eeac49623e84a595ae552159dadffb7b76b8a2`

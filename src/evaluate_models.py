@@ -45,6 +45,8 @@ REQUIRED_MODELS = ("baseline", "regularized", "rf_original", "rf_tuned", "knn")
 OPTIONAL_MODELS = ("radius", "hybrid")
 MODEL_KEYS = (*REQUIRED_MODELS, *OPTIONAL_MODELS)
 SCORE_TOLERANCE = {"rtol": 1e-9, "atol": 1e-8}
+PLOT_ACCENT = "#2f8f8a"
+TEST_PLOT_COLOR = "#e2695c"
 
 
 def _close(actual, expected, label: str, model_key: str) -> None:
@@ -369,23 +371,34 @@ def _plot_comparison(comparison: pd.DataFrame, path: Path) -> None:
     labels = comparison.model_key.str.replace("_", " ", regex=False).tolist()
     positions = np.arange(len(comparison))
     fig, axes = plt.subplots(1, 2, figsize=(13, 6), sharey=True)
-    axes[0].barh(positions, comparison.cv_mae_mean, xerr=comparison.cv_mae_std,
-                 color="#4677A8", capsize=3)
-    axes[0].set_title("Training CV: fold mean ± population SD")
-    axes[0].set_xlabel("MAE (dataset price units)")
+    cv_bars = axes[0].barh(positions, comparison.cv_mae_mean, color=PLOT_ACCENT)
+    axes[0].bar_label(
+        cv_bars,
+        labels=[f"{value:.2f}" for value in comparison.cv_mae_mean],
+        padding=4,
+        fontsize=8.5,
+        color="#263238",
+    )
+    axes[0].set_title("Training cross-validation\nMean MAE across 5 folds")
+    axes[0].set_xlabel("MAE (dataset price units; independent scale)")
+    axes[0].set_xlim(0, float(comparison.cv_mae_mean.max()) * 1.18)
     axes[0].grid(axis="x", alpha=0.25)
-    axes[1].barh(positions, comparison.test_mae, color="#E28E2C")
-    axes[1].set_title(f"Final holdout: all {int(comparison.n_test.iloc[0])} test listings")
-    axes[1].set_xlabel("MAE (dataset price units)")
+    test_bars = axes[1].barh(positions, comparison.test_mae, color=TEST_PLOT_COLOR)
+    axes[1].bar_label(
+        test_bars,
+        labels=[f"{value:.2f}" for value in comparison.test_mae],
+        padding=4,
+        fontsize=8.5,
+        color="#263238",
+    )
+    axes[1].set_title(f"Final test set\nMAE across {int(comparison.n_test.iloc[0])} listings")
+    axes[1].set_xlabel("MAE (dataset price units; independent scale)")
+    axes[1].set_xlim(0, float(comparison.test_mae.max()) * 1.22)
     axes[1].grid(axis="x", alpha=0.25)
     axes[0].set_yticks(positions, labels)
     axes[0].invert_yaxis()
-    fig.suptitle("Saved model comparison — sorted by observed holdout MAE", fontsize=14)
-    fig.text(0.5, 0.015,
-             f"Inside Airbnb Riga · snapshot {DATASET_SNAPSHOT} · train CV only, KFold(5, shuffle=True, random_state={SEED}) · "
-             "panels use independent x-scales; test order is display-only; CV bars show fold variability, not confidence intervals.",
-             ha="center", fontsize=9)
-    fig.tight_layout(rect=(0, 0.06, 1, 0.93))
+    fig.suptitle("Model comparison: cross-validation vs final holdout", fontsize=15)
+    fig.tight_layout(rect=(0.01, 0.01, 0.99, 0.93))
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=180, bbox_inches="tight")
     plt.close(fig)
@@ -495,7 +508,7 @@ def _write_conclusions(output_dir: Path, comparison: pd.DataFrame, radius: dict 
 
 ## Evaluation scope
 
-All listed model rows use the same saved 577-listing holdout from the 2026-09-25 Riga snapshot. MAE/RMSE/R² were independently recalculated from saved predictions and reconciled to their metrics JSON (`results/model_comparison.csv`). CV scores are the five training-fold MAEs; the table's display order is sorted by holdout MAE only and is not a tuning/selection rule. Price values are in dataset units, not a verified currency.
+All listed model rows use the same saved 577-listing holdout from the 2026-09-25 Riga snapshot. MAE/RMSE/R² were independently recalculated from saved predictions and reconciled to their metrics JSON (`results/model_comparison.csv`). CV scores are the five training-fold MAEs; the table and audit retain fold SD. The comparison figure shows CV means without SD bars for readability; panels use independent x-scales. Model order is sorted by holdout MAE for display only, not as a tuning/selection rule. Price values are in dataset units, not a verified currency.
 
 {model_table}
 
@@ -556,6 +569,7 @@ def _write_audit(output_dir: Path, input_dir: Path, comparison: pd.DataFrame,
         f"- Baseline Git HEAD at audit run: `{head}`. No model was fitted or tuned by this audit.",
         "- Full-test models included: " + ", ".join(f"`{key}`" for key in keys) + ".",
         "- Main table order is sorted by independently recalculated test MAE for display only; test MAE was not used to select or refit models.",
+        "- The comparison figure displays CV fold means without SD bars for readability; fold SD remains in the table/audit. Both panels use independent x-scales.",
         "",
         "## Integrity checks", "",
         "- All included prediction CSVs have the exact contract header, unique IDs, and exactly the same saved held-out ID set.",
