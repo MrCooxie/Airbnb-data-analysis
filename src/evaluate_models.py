@@ -400,8 +400,86 @@ def _plot_comparison(comparison: pd.DataFrame, path: Path) -> None:
     fig.suptitle("Model comparison: cross-validation vs final holdout", fontsize=15)
     fig.tight_layout(rect=(0.01, 0.01, 0.99, 0.93))
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=180, bbox_inches="tight")
-    plt.close(fig)
+    with plt.rc_context({"pdf.fonttype": 42, "svg.fonttype": "none"}):
+        try:
+            fig.savefig(path, dpi=180, bbox_inches="tight")
+            for extension in (".pdf", ".svg"):
+                fig.savefig(path.with_suffix(extension), bbox_inches="tight")
+        finally:
+            plt.close(fig)
+
+
+def _plot_poster_comparison(comparison: pd.DataFrame, path: Path) -> None:
+    """Poster view of fixed-holdout MAE; CV mean/SD remain in CSV/reports.
+
+    No uncertainty interval is estimated for this single holdout. Training-fold
+    SD must not be drawn as if it were test uncertainty. Export vector copies
+    alongside the PNG so the same audited chart can be printed without pixels.
+    """
+    table = comparison.sort_values("test_mae", kind="stable").copy()
+    if table.empty or table.n_test.nunique() != 1:
+        raise ValueError("Comparison requires models evaluated on the same nonempty holdout.")
+    values = table.test_mae.to_numpy(dtype=float)
+    if not np.isfinite(values).all() or (values < 0).any():
+        raise ValueError("Comparison MAEs must be finite and nonnegative.")
+    names = {
+        "rf_tuned": "Tuned Random Forest",
+        "rf_original": "Original Random Forest",
+        "regularized": "Ridge regression",
+        "baseline": "Median baseline",
+        "knn": "K-nearest neighbors",
+        "hybrid": "Geographic-neighbor hybrid",
+    }
+    labels = [names.get(key, key.replace("_", " ")) for key in table.model_key]
+    positions = np.arange(len(table))
+    colors = ["#197B78" if key == "rf_tuned" else
+              "#CF775F" if key == "baseline" else "#A9B8C2"
+              for key in table.model_key]
+    with plt.rc_context({"font.size": 13, "pdf.fonttype": 42,
+                         "ps.fonttype": 42, "svg.fonttype": "none"}):
+        fig, ax = plt.subplots(figsize=(12, 7.2))
+        fig.patch.set_facecolor("white")
+        ax.barh(positions, values, height=0.62, color=colors)
+        ax.set_yticks(positions, labels)
+        ax.invert_yaxis()
+        ax.set_xlim(0, max(float(values.max()) * 1.16, 1))
+        ax.set_xlabel("Mean absolute error (dataset price units) · lower is better", labelpad=12)
+        ax.set_title("How well do the models estimate listed prices?", loc="left",
+                     fontsize=19, weight="bold", pad=46)
+        ax.text(0, 1.035, f"Same {int(table.n_test.iloc[0]):,} held-out listings for every model",
+                transform=ax.transAxes, fontsize=12, color="#52616B")
+        ax.set_axisbelow(True)
+        ax.grid(axis="x", color="#E3E8EB", linewidth=0.8)
+        ax.tick_params(axis="both", length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+        for y, value in zip(positions, values):
+            ax.text(value + ax.get_xlim()[1] * 0.015, y, f"{value:.2f}",
+                    va="center", fontsize=14, weight="bold", color="#25343C")
+        baseline = table.loc[table.model_key.eq("baseline"), "test_mae"]
+        tuned = table.loc[table.model_key.eq("rf_tuned"), "test_mae"]
+        if len(baseline) == len(tuned) == 1 and baseline.iloc[0] > 0:
+            reduction = (1 - tuned.iloc[0] / baseline.iloc[0]) * 100
+            ax.text(1, 1.035, f"Tuned RF: {reduction:.1f}% lower MAE than baseline",
+                    transform=ax.transAxes, ha="right", fontsize=12,
+                    weight="bold", color="#197B78")
+        fig.text(0.035, 0.09,
+                 f"Inside Airbnb · Riga · snapshot {DATASET_SNAPSHOT} · advertised nightly prices; currency unverified",
+                 fontsize=10, color="#52616B")
+        fig.text(0.035, 0.032,
+                 "Single-holdout results, not confidence intervals. Sorted for display only; settings selected using training CV.\n"
+                 "Training-CV means and fold SDs remain in model_comparison.csv and evaluation_audit.md.",
+                 fontsize=9, color="#52616B")
+        fig.subplots_adjust(left=0.29, right=0.96, top=0.79, bottom=0.20)
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            fig.savefig(path, dpi=300, bbox_inches="tight")
+            for extension in (".pdf", ".svg"):
+                fig.savefig(path.with_suffix(extension), bbox_inches="tight")
+        finally:
+            plt.close(fig)
+
 
 
 def _format_number(value: float, digits=2) -> str:

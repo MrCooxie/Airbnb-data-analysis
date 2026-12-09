@@ -1,0 +1,173 @@
+{
+  "feature_importance": {
+    "removed_footnotes": [],
+    "original_inches": [
+      12.0,
+      9.5
+    ],
+    "tight_inches": [
+      10.14722222222222,
+      8.7275
+    ],
+    "retained_text_artists": 36
+  },
+  "location_impact": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · snapshot 2026-09-25 · canonical train n=2308 · 5 shuffled folds seed 42\nrf_tuned frozen: 100 trees · depth=None · leaf=1 · max_features=0.7 · RF seed=42\nMedian numeric imputation + room-type OHE; log1p/expm1 target · dataset price units (currency unverified)\nOne refit/variant/fold; all valid extremes retained. Permutation analysis separately uses 10 repeats/fold."
+    ],
+    "original_inches": [
+      12.0,
+      6.0
+    ],
+    "tight_inches": [
+      11.606143663194443,
+      4.819563802083334
+    ],
+    "retained_text_artists": 34
+  },
+  "amenity_impact": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · snapshot 2026-09-25 · canonical train n=2308 · 5 shuffled folds seed 42\nrf_tuned frozen: 100 trees · depth=None · leaf=1 · max_features=0.7 · RF seed=42\nMedian numeric imputation + room-type OHE; log1p/expm1 target · dataset price units (currency unverified)\nOne refit/variant/fold; all valid extremes retained. Permutation analysis separately uses 10 repeats/fold."
+    ],
+    "original_inches": [
+      12.0,
+      6.0
+    ],
+    "tight_inches": [
+      11.606143663194443,
+      4.819563802083334
+    ],
+    "retained_text_artists": 34
+  },
+  "actual_vs_predicted": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · rf_tuned · snapshot 2026-09-25 · held-out n=577\nRight limit = 95th percentile of actual prices; visualization only. All extremes retained in evaluation."
+    ],
+    "original_inches": [
+      12.0,
+      6.0
+    ],
+    "tight_inches": [
+      10.878776516255208,
+      5.416363636363637
+    ],
+    "retained_text_artists": 47
+  },
+  "error_by_neighborhood": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · rf_tuned · snapshot 2026-09-25 · held-out n=577\nNamed neighborhoods n≥10 only; 511/577 listings shown. All groups exported; no evaluation exclusions."
+    ],
+    "original_inches": [
+      11.0,
+      6.05
+    ],
+    "tight_inches": [
+      10.819999999999999,
+      5.23475
+    ],
+    "retained_text_artists": 23
+  },
+  "error_by_price_range": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · rf_tuned · snapshot 2026-09-25 · held-out n=577\nAll actual-price bands shown (dataset units); post-hoc diagnostics only, never model inputs. No evaluation exclusions."
+    ],
+    "original_inches": [
+      11.0,
+      5.5
+    ],
+    "tight_inches": [
+      10.819999999999999,
+      4.742500000000001
+    ],
+    "retained_text_artists": 19
+  },
+  "error_by_room_type": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · rf_tuned · snapshot 2026-09-25 · held-out n=577\nAll room types shown; singleton/small samples are uncertain, not reliable rankings. No evaluation exclusions."
+    ],
+    "original_inches": [
+      11.0,
+      5.5
+    ],
+    "tight_inches": [
+      10.819999999999999,
+      4.742500000000001
+    ],
+    "retained_text_artists": 17
+  },
+  "price_distribution": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · snapshot label 2026-09-25\nExtremes hidden in right panel for plotting only; retained in all statistics and the modeling dataset."
+    ],
+    "original_inches": [
+      13.0,
+      5.6
+    ],
+    "tight_inches": [
+      12.819999999999999,
+      5.000000000000001
+    ],
+    "retained_text_artists": 40
+  },
+  "neighborhood_prices": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · snapshot label 2026-09-25\nOnly named neighborhoods with ≥20 listings shown; all neighborhood counts remain in eda_summary.csv."
+    ],
+    "original_inches": [
+      11.0,
+      6.94
+    ],
+    "tight_inches": [
+      10.819999999999999,
+      6.239500000000001
+    ],
+    "retained_text_artists": 37
+  },
+  "model_comparison": {
+    "removed_footnotes": [
+      "Inside Airbnb · Riga · snapshot 2026-09-25 · advertised nightly prices; currency unverified",
+      "Single-holdout results, not confidence intervals. Sorted for display only; settings selected using training CV.\nTraining-CV means and fold SDs remain in model_comparison.csv and evaluation_audit.md."
+    ],
+    "original_inches": [
+      12.0,
+      7.2
+    ],
+    "tight_inches": [
+      10.69861111111111,
+      5.786591579861111
+    ],
+    "retained_text_artists": 22
+  },
+  "neighborhood_median_price": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · snapshot 2026-09-25 · all 2,885 source listings (training + test) · 221 listings below display threshold, retained in CSV.",
+      "Listed prices are not transactions, revenue, or evidence of neighborhood effects. Composition and small groups limit comparisons.",
+      "Boundaries: Inside Airbnb · Riga 2026-09-25 neighbourhoods.geojson · local equirectangular display; no basemap · source URL / SHA-256: map_findings.md"
+    ],
+    "original_inches": [
+      16.0,
+      9.0
+    ],
+    "tight_inches": [
+      15.347978855812931,
+      7.5148658854166674
+    ],
+    "retained_text_artists": 105
+  },
+  "neighborhood_price_gap": {
+    "removed_footnotes": [
+      "Inside Airbnb Riga · snapshot 2026-09-25 · frozen rf_tuned holdout n=577 · 66 listings below display threshold, retained in CSV.",
+      "Predictive association, not objective fairness, value, or a causal neighborhood effect. Small-group estimates remain uncertain.",
+      "Boundaries: Inside Airbnb · Riga 2026-09-25 neighbourhoods.geojson · local equirectangular display; no basemap · source URL / SHA-256: map_findings.md"
+    ],
+    "original_inches": [
+      16.0,
+      9.0
+    ],
+    "tight_inches": [
+      15.347978855812931,
+      7.5148658854166674
+    ],
+    "retained_text_artists": 80
+  }
+}

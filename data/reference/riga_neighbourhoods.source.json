@@ -1,0 +1,10 @@
+{
+  "source": "Inside Airbnb, Riga snapshot 2026-09-25",
+  "url": "https://data.insideairbnb.com/latvia/riga/riga/2026-09-25/visualisations/neighbourhoods.geojson",
+  "sha256": "42e970c772f444bbe5844949d1a2ef3fcafd82a5730d05200c0dabcb94d4d099",
+  "bytes": 104160,
+  "features": 58,
+  "http_status": 200,
+  "coordinate_order": "longitude, latitude (GeoJSON)",
+  "label_normalization": "src.explore_data._labels; raw GeoJSON bytes preserved"
+}
